@@ -1,0 +1,157 @@
+/* https://github.com/andy-piccalilli/modern-css-reset/ */
+*,*::before,*::after{box-sizing:border-box}body,h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}ul[role="list"],ol[role="list"]{list-style:none}html:focus-within{scroll-behavior:smooth}body{min-height:100vh;text-rendering:optimizeSpeed;line-height:1.5}a:not([class]){text-decoration-skip-ink:auto}img,picture{max-width:100%;display:block}input,button,textarea,select{font:inherit}@media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
+
+html.no-js .no-js {
+  display: none;
+}
+
+:root {
+  --orange: #ff8000;
+  --blue: #40bcf4;
+  --green: #00e054;
+  --text: #fff;
+  --background: #14181c;
+}
+
+:any-link {
+  color: var(--blue);
+}
+
+:any-link:hover {
+  color: var(--text);
+}
+
+p {
+  font-size: 110%;
+  margin: 1rem 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  background: var(--background);
+  color: var(--text);
+  display: grid;
+  place-content: center;
+}
+
+main {
+  width: clamp(350px, 50vw, 900px);
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 20px;
+  border: 5px solid var(--green);
+  text-align: center;
+  scroll-margin-top: 2em;
+}
+
+code {
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+
+.zack {
+  position: fixed;
+  left: 0;
+  background: #3287c1;
+  color: white;
+  padding: 5px 10px 10px 10px;
+  border-radius: 0 25% 25% 0;
+  bottom: 3rem;
+  font-family: Inter, Roboto, 'Helvetica Neue', 'Arial Nova', 'Nimbus Sans', Arial, sans-serif;
+  --width: 10ch;
+  --padding: 1rem 1rem 1rem 0;
+  opacity: 0.7;
+}
+
+.zack .zack_header {
+  display: flex;
+  align-items: center;
+}
+
+.zack .zack_z {
+  text-decoration: underline;
+  font-size: 200%;
+}
+
+.zack .zack_boehm {
+  font-size: 90%;
+}
+
+.zack div span { display: block; }
+.zack .zack_boehm {
+  opacity: 0;
+  width: 0;
+  pointer-events: none;
+  animation: zOut .2s;
+}
+
+.zack a {
+  text-decoration: none;
+  color: white;
+}
+
+.zack_icons {
+  display: flex;
+  justify-content: space-between;
+  height: 0;
+  padding: 0;
+  width: 0;
+  overflow: hidden;
+  animation: zIOut .2s;
+}
+
+.zack svg {
+  width: 150%;
+  max-width: 30px;
+  height: auto;
+}
+
+.zack:hover { opacity: 1; border-radius: 0 15px 15px 0; }
+.zack:hover .zack_boehm {
+  opacity: 1;
+  width: var(--width);
+  padding-left: 10px;
+  pointer-events: initial;
+  animation: z .3s;
+}
+
+.zack:hover .zack_icons {
+  width: 100%;
+  height: 3rem;
+  animation: zI .3s;
+  padding: var(--padding);
+}
+
+@keyframes z {
+  0%    { opacity: 0; width: 0; padding-left: 0px; }
+  50%   { opacity: 0; }
+  100%  { opacity: 1; width: var(--width); padding-left: 10px; }
+}
+
+@keyframes zOut {
+  0%   { opacity: 1; width: var(--width); padding-left: 10px; }
+  50%  { opacity: 0; padding-left: 0px; }
+  100% { opacity: 0; width: 0; padding-left: 0px; }
+}
+
+@keyframes zI {
+  0%    { padding: 0; width: 0; height: 0; }
+  50%  { padding: var(--padding); width: 100%; height: 3rem; }
+  100%  { padding: var(--padding); width: 100%; height: 3rem; }
+}
+
+@keyframes zIOut {
+  0%    { padding: var(--padding); width: 100%; height: 3rem; }
+  50%  { padding: 0; width: 0; height: 0; }
+  100%  { padding: 0; width: 0; height: 0; }
+}
+
+@media screen and (max-width: 800px) {
+  .zack {
+    font-size: 80%;
+    --width: 15ch;
+    --padding: 1rem 1rem 1rem 0;
+    padding-left: calc(env(safe-area-inset-left) + 15px);
+  }
+}

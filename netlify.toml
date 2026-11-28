@@ -1,0 +1,9 @@
+[[edge_functions]]
+  cache = "manual"
+  path = "/suggest"
+  function = "letterboxd-suggest"
+
+[[edge_functions]]
+  cache = "manual"
+  path = "/search"
+  function = "letterboxd-redirect"
