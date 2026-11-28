@@ -1,5 +1,5 @@
 export default async (request, context) => {
-  const query = context.url.searchParams.get('query')
+  const { query } = context.params
 
   if (query?.length <= 3) {
     return new Response(JSON.stringify([query, []]), {
@@ -19,7 +19,7 @@ export default async (request, context) => {
 
   console.log(suggestions)
   
-  return new Response(JSON.stringify([query, suggestions]), {
+  return new Response(JSON.stringify([decodeURI(query), suggestions]), {
     headers: {
       'content-type': 'application/json',
       'cache-control': 'public, s-maxage=259200'
@@ -42,11 +42,13 @@ async function search(query) {
     return []
   })
 
+  console.log(search)
+
   if (search?.results?.length > 0) return search.results
   else return []
 }
 
 export const config = {
-  path: "/suggest",
+  path: "/suggest/:query",
   cache: "manual",
 }

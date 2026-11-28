@@ -1,5 +1,5 @@
 export default async (request, context) => {
-  const query = context.url.searchParams.get('query')
+  const { query } = context.params
 
   if (query?.length <= 3 || !query?.slice(-6)?.includes('(')) {
     return Response.redirect(`https://letterboxd.com/search/${query}`)
@@ -33,6 +33,6 @@ async function search(query, year) {
 }
 
 export const config = {
-  path: "/search",
+  path: "/search/:query",
   cache: "manual",
 }

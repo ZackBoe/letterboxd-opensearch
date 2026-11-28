@@ -1,9 +1,9 @@
 [[edge_functions]]
   cache = "manual"
-  path = "/suggest"
+  path = "/suggest/:query"
   function = "letterboxd-suggest"
 
 [[edge_functions]]
   cache = "manual"
-  path = "/search"
+  path = "/search/:query"
   function = "letterboxd-redirect"

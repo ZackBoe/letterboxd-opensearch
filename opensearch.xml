@@ -3,6 +3,6 @@
   <Description>Improved search results for Letterboxd</Description>
   <InputEncoding>UTF-8</InputEncoding>
   <Image width="16" height="16" type="image/x-icon">https://letterboxd-opensearch.netlify.app/favicon.ico</Image>
-  <Url rel="results" type="text/html" template="https://letterboxd-opensearch.netlify.app/search?query={searchTerms}"/>
-  <Url rel="suggestions" type="application/x-suggestions+json" template="https://letterboxd-opensearch.netlify.app/suggest?query={searchTerms}"/>
+  <Url rel="results" type="text/html" template="https://letterboxd-opensearch.netlify.app/search/{searchTerms}"/>
+  <Url rel="suggestions" type="application/x-suggestions+json" template="https://letterboxd-opensearch.netlify.app/suggest/{searchTerms}"/>
 </OpenSearchDescription>
