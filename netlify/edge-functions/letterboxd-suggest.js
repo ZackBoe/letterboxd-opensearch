@@ -2,6 +2,7 @@ export default async (request, context) => {
   const { query } = context.params
 
   if (query?.length <= 3) {
+    console.log('Query too short')
     return new Response(JSON.stringify([query, []]), {
       headers: {
         'content-type': 'application/json',
@@ -29,7 +30,7 @@ export default async (request, context) => {
 
 async function search(query) {
   const url = `https://api.themoviedb.org/3/search/movie?query=${encodeURI(query)}&include_adult=false`
-  console.log(url)
+  console.log(`Searching: ${url}`)
   const search = await fetch(url, {
     headers: { 
       accept: 'application/json',
@@ -41,8 +42,6 @@ async function search(query) {
     console.error('error', err)
     return []
   })
-
-  console.log(search)
 
   if (search?.results?.length > 0) return search.results
   else return []
